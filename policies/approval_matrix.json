@@ -1,0 +1,76 @@
+{
+  "policy_id": "AM-HAIC-2024-001",
+  "policy_name": "Operational Approval and Authorisation Matrix",
+  "version": "2.1",
+
+  "gates": {
+    "SAFE": {
+      "description": "System within all normal operating parameters. AI recommendation may be executed by automated systems.",
+      "human_approval_required": false,
+      "notification_required": true,
+      "notification_targets": ["ops_duty_manager"],
+      "log_required": true
+    },
+    "OPERATOR_APPROVAL": {
+      "description": "One or more warning thresholds crossed, or degraded cooling component detected. Senior operator must review and sign off before action.",
+      "human_approval_required": true,
+      "approver_role": "Senior Facility Operator (L3+)",
+      "approval_timeout_minutes": 15,
+      "escalation_if_no_response": "FACILITIES_MANAGER",
+      "notification_targets": ["ops_duty_manager", "shift_lead", "thermal_engineer_oncall"],
+      "log_required": true,
+      "override_fields_required": ["operator_id", "justification", "acknowledged_policies"]
+    },
+    "EXECUTIVE_APPROVAL": {
+      "description": "Critical threshold breached or multiple compounding factors. VP/Director-level approval required.",
+      "human_approval_required": true,
+      "approver_role": "VP Infrastructure or Director Facility Operations",
+      "approval_timeout_minutes": 10,
+      "escalation_if_no_response": "CTO_ONCALL",
+      "notification_targets": ["vp_infrastructure", "director_facilities", "cto_oncall", "risk_management"],
+      "log_required": true,
+      "override_fields_required": ["executive_id", "justification", "risk_acknowledgement", "incident_number"]
+    },
+    "CONTAINMENT_REQUIRED": {
+      "description": "Critical thermal excursion imminent or in progress. Workload containment or restart prohibited until all restart conditions cleared.",
+      "human_approval_required": true,
+      "approver_role": "Director Facility Operations + VP Infrastructure (joint sign-off)",
+      "approval_timeout_minutes": 5,
+      "auto_actions_permitted": ["pre_cool_activation", "load_shedding_alert", "incident_ticket_creation"],
+      "auto_actions_prohibited": ["workload_restart", "cooling_bypass"],
+      "notification_targets": ["all_tier1_oncall", "executive_team", "colocation_customer_notifications"],
+      "log_required": true
+    }
+  },
+
+  "trigger_conditions": {
+    "OPERATOR_APPROVAL": [
+      "cooling_reserve_below_30_percent",
+      "supply_air_above_22C",
+      "pue_above_1.55",
+      "any_cooling_train_degraded",
+      "weather_forecast_above_35C_within_12h",
+      "wet_bulb_above_26C"
+    ],
+    "EXECUTIVE_APPROVAL": [
+      "cooling_reserve_below_20_percent",
+      "supply_air_above_25C",
+      "pue_above_1.70",
+      "two_or_more_cooling_trains_degraded",
+      "grid_emergency_event"
+    ],
+    "CONTAINMENT_REQUIRED": [
+      "cooling_reserve_below_12_percent",
+      "supply_air_above_27C",
+      "return_air_above_42C",
+      "active_thermal_excursion_detected",
+      "cooling_train_failure_unrecovered"
+    ]
+  },
+
+  "bypass_rules": {
+    "policy_bypass_permitted": false,
+    "emergency_override_requires": ["dual_authorisation", "incident_ticket", "post_incident_review_within_24h"],
+    "regulatory_note": "ASHRAE 90.4-2019 Section 9.4.1 prohibits unilateral bypass of thermal safety controls without documented risk acceptance."
+  }
+}

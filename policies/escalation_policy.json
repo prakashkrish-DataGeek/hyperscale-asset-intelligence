@@ -1,0 +1,61 @@
+{
+  "policy_id": "EP-HAIC-2024-001",
+  "policy_name": "Thermal Incident Escalation Policy",
+  "version": "1.8",
+
+  "severity_levels": {
+    "P5_ADVISORY": {
+      "description": "Minor drift detected. Watchful observation. No action required.",
+      "response_time_minutes": 60,
+      "owner": "Duty Operator",
+      "comms": "Internal monitoring alert only"
+    },
+    "P4_WARNING": {
+      "description": "Warning threshold breached. Investigate and prepare mitigations.",
+      "response_time_minutes": 30,
+      "owner": "Shift Lead",
+      "comms": "Ops team chat + ticket"
+    },
+    "P3_ELEVATED": {
+      "description": "Multiple warnings or one critical indicator. Active intervention required.",
+      "response_time_minutes": 15,
+      "owner": "Senior Facility Operator + Thermal Engineer",
+      "comms": "Phone + ops chat + ticket"
+    },
+    "P2_CRITICAL": {
+      "description": "Critical threshold breached. Load reduction or cooling override needed.",
+      "response_time_minutes": 10,
+      "owner": "Director Facility Operations",
+      "comms": "Executive bridge call + incident ticket + customer notification"
+    },
+    "P1_EMERGENCY": {
+      "description": "Thermal excursion in progress. Active equipment risk. All hands response.",
+      "response_time_minutes": 5,
+      "owner": "CTO + SVP Operations",
+      "comms": "War room activation + executive notification + regulatory notification if SLA at risk"
+    }
+  },
+
+  "escalation_paths": {
+    "thermal_excursion": ["P5_ADVISORY", "P4_WARNING", "P3_ELEVATED", "P2_CRITICAL", "P1_EMERGENCY"],
+    "cooling_unit_failure": ["P3_ELEVATED", "P2_CRITICAL", "P1_EMERGENCY"],
+    "power_anomaly": ["P4_WARNING", "P3_ELEVATED", "P2_CRITICAL"],
+    "forecast_risk": ["P5_ADVISORY", "P4_WARNING", "P3_ELEVATED"]
+  },
+
+  "post_incident_requirements": {
+    "P2_or_above": {
+      "rca_required": true,
+      "rca_deadline_hours": 72,
+      "executive_review": true,
+      "change_management_review": true,
+      "policy_update_assessment": true
+    }
+  },
+
+  "regulatory_context": {
+    "uptime_institute": "Tier III/IV requires N+1 cooling. Thermal excursion must be documented within 24h.",
+    "iso_50001": "Energy management incidents must be logged and root cause analysed.",
+    "customer_sla": "99.999% availability SLA. Thermal risk events must be disclosed if SLA breach is possible."
+  }
+}

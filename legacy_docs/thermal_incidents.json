@@ -1,0 +1,61 @@
+{
+  "document_type": "thermal_incident_history",
+  "facility": "Ashburn-VA-Campus-1",
+  "incidents": [
+    {
+      "incident_id": "TI-2023-0812",
+      "date": "2023-08-12",
+      "severity": "P2_CRITICAL",
+      "duration_minutes": 47,
+      "hall_affected": ["Hall-C"],
+      "peak_supply_temp_C": 26.4,
+      "peak_return_temp_C": 44.1,
+      "outside_temp_at_event_C": 37.8,
+      "wet_bulb_at_event_C": 26.9,
+      "root_cause": "CT-02 capacity degradation (fouled fill media) coincident with OAT > 37C peak. Economisers locked out. Cooling reserve fell to 9% before pre-cooling emergency activation.",
+      "contributing_factors": ["CT-02 underperforming", "AI cluster at 91% load", "Weekend reduced staffing delay"],
+      "actions_taken": ["Emergency pre-cooling activation", "AI cluster load reduction to 65%", "CT-02 emergency bypass to CT-01 overflow"],
+      "time_to_stabilise_minutes": 47,
+      "pue_peak": 1.78,
+      "equipment_damage": false,
+      "sla_breach": false,
+      "customer_notification": true,
+      "rca_filed": "RCA-2023-0814",
+      "lessons_learned": ["CT-02 must be at full performance before summer peak", "AI cluster needs automatic load-shedding trigger at 85% when OAT > 33C", "Weekend staffing cover must be reviewed"]
+    },
+    {
+      "incident_id": "TI-2022-0707",
+      "date": "2022-07-07",
+      "severity": "P3_ELEVATED",
+      "duration_minutes": 22,
+      "hall_affected": ["Hall-B", "Hall-C"],
+      "peak_supply_temp_C": 24.1,
+      "peak_return_temp_C": 40.5,
+      "outside_temp_at_event_C": 36.2,
+      "wet_bulb_at_event_C": 25.8,
+      "root_cause": "Planned CRAC maintenance in Hall B reduced cooling capacity by 15% coincident with unexpected AI batch job spike in Hall C. Reserve margin fell to 18%.",
+      "contributing_factors": ["Planned CRAC downtime, poor timing", "Unscheduled AI batch workload spike"],
+      "actions_taken": ["Deferred CRAC maintenance by 2 hours", "Throttled AI batch jobs 20%"],
+      "time_to_stabilise_minutes": 22,
+      "pue_peak": 1.62,
+      "equipment_damage": false,
+      "sla_breach": false,
+      "customer_notification": false,
+      "lessons_learned": ["Maintenance windows during summer peak should be scheduled only during overnight low-load periods", "AI batch scheduler needs thermal-aware throttling capability"]
+    },
+    {
+      "incident_id": "TI-2024-0214",
+      "date": "2024-02-14",
+      "severity": "P4_WARNING",
+      "duration_minutes": 12,
+      "hall_affected": ["Hall-A"],
+      "peak_supply_temp_C": 22.8,
+      "outside_temp_at_event_C": 3.1,
+      "root_cause": "Economiser control board fault caused unintended mixing damper open during winter. Supply air temperature rose as warm recirculated air was bypassed around cooling coils.",
+      "actions_taken": ["Manual override of mixing damper", "Economiser controller reset"],
+      "time_to_stabilise_minutes": 12,
+      "equipment_damage": false,
+      "lessons_learned": ["Economiser control board added to quarterly inspection schedule"]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "region": "PJM",
+  "current_load_gw": 140.0,
+  "capacity_gw": 185.0,
+  "reserve_margin_pct": 24.3,
+  "renewable_fraction_pct": 28.0,
+  "carbon_intensity_gCO2_per_kWh": 372,
+  "real_time_price_usd_per_MWh": 234.2,
+  "demand_response_active": false,
+  "demand_response_signal": "NORMAL",
+  "forecast_peak_load_gw": 175.0,
+  "forecast_peak_time": "16:00 local",
+  "data_source_note": "Simulated using PJM 2023 summer load statistics. Real-time data available via EIA Open Data API v2 with API key.",
+  "_from_fallback": true,
+  "provenance": {
+    "source": "EIA Open Data (Simulated \u2014 calibrated to PJM 2023 Summer Statistics)",
+    "url": "https://www.eia.gov/opendata/",
+    "data_type": "grid_context",
+    "status": "SIMULATED",
+    "badge_colour": "#8b5cf6",
+    "data_age_label": "0s ago",
+    "data_age_seconds": 0,
+    "retrieved_utc": "2026-06-26T04:33:56.327014+00:00"
+  },
+  "_cached_at": 1782448436.3270197,
+  "_cached_ts": "2026-06-26T04:33:56.327019+00:00"
+}

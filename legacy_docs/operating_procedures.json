@@ -1,0 +1,60 @@
+{
+  "document_type": "operating_procedures",
+  "facility": "Ashburn-VA-Campus-1",
+  "procedures": [
+    {
+      "proc_id": "OP-THERMAL-001",
+      "title": "Pre-Cooling Activation — Summer Peak Preparation",
+      "version": "2.3",
+      "trigger": "Outside air temperature forecast >= 33C within 8 hours, OR cooling reserve forecast to drop below 30% within 4 hours",
+      "steps": [
+        "1. Verify all cooling trains are at full operational capacity. If any train is degraded, escalate to Shift Lead before proceeding.",
+        "2. Enable pre-cooling mode: lower supply air setpoint by 2C (from 18C to 16C). This pre-cools the IT equipment thermal mass.",
+        "3. Activate supplemental cooling: bring online any standby CRAC units. Confirm all units respond to setpoint.",
+        "4. Notify AI cluster operations team to defer non-critical batch workloads. Provide 4-hour load ceiling.",
+        "5. Increase monitoring frequency: DCIM alerts to 2-minute refresh (from 5-minute standard).",
+        "6. Notify Duty Manager and log pre-cooling activation in ops journal.",
+        "7. At OAT=33C: confirm economisers locked out (auto or manual). Verify mechanical cooling at full capacity.",
+        "8. At 30-minute intervals: review reserve margin, supply air temp, return air temp, PUE. Escalate if trends unfavourable."
+      ],
+      "authority": "Senior Facility Operator (L3+) or above",
+      "related_policies": ["TP-HAIC-2024-001", "AM-HAIC-2024-001"]
+    },
+    {
+      "proc_id": "OP-THERMAL-002",
+      "title": "Thermal Containment — Emergency Protocol",
+      "version": "1.9",
+      "trigger": "Supply air temperature >= 27C, OR cooling reserve < 12%, OR active thermal excursion declared by DCIM",
+      "steps": [
+        "1. IMMEDIATELY notify Director Facility Operations and VP Infrastructure. This is a P1/P2 escalation.",
+        "2. Do NOT restart any contained workloads until all restart conditions satisfied (per TP-HAIC-2024-001).",
+        "3. Initiate emergency load shedding: issue shed command to AI cluster orchestration. Reduce to 60% of current load.",
+        "4. Verify all standby cooling units are online and responding. If not, invoke emergency maintenance ticket.",
+        "5. Open hot-aisle containment bypass vents in affected halls to relieve trapped heat (accept PUE penalty).",
+        "6. Raise chilled water supply temperature setpoint by 1C every 10 minutes until supply air recovers to < 25C. Do not exceed 12C chilled water supply.",
+        "7. Initiate customer SLA notification if hall temperature sustained above 25C for > 15 minutes.",
+        "8. Document all actions with timestamps. This becomes RCA input.",
+        "9. Recovery: only return to normal operations after ALL restart conditions in policy TP-HAIC-2024-001 are met AND dual sign-off obtained."
+      ],
+      "authority": "Director Facility Operations (minimum). Dual sign-off for restart.",
+      "related_policies": ["TP-HAIC-2024-001", "AM-HAIC-2024-001", "EP-HAIC-2024-001"]
+    },
+    {
+      "proc_id": "OP-ENERGY-001",
+      "title": "PUE Optimisation — Demand Response Activation",
+      "version": "1.4",
+      "trigger": "PUE above 1.55 sustained for > 30 minutes, OR grid demand response signal received",
+      "steps": [
+        "1. Review current PUE components: IT load, cooling load, lighting, UPS losses.",
+        "2. If cooling load dominates PUE elevation, initiate thermal efficiency review per OP-THERMAL-001.",
+        "3. If IT load distribution is uneven (one hall >> others), coordinate with AI operations to redistribute workloads.",
+        "4. Enable variable-speed drive optimisation on cooling tower fans (target 10-15% energy reduction).",
+        "5. Review lighting and ancillary loads — ensure no unnecessary loads active.",
+        "6. If grid demand response signal active: target 10% overall reduction. Prioritise cooling efficiency gains over compute reduction.",
+        "7. Document PUE readings before and after actions."
+      ],
+      "authority": "Duty Operator",
+      "related_policies": ["TP-HAIC-2024-001"]
+    }
+  ]
+}

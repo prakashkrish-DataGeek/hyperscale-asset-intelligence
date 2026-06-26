@@ -1,0 +1,42 @@
+{
+  "document_type": "commissioning_notes",
+  "facility": "Ashburn-VA-Campus-1",
+  "notes": [
+    {
+      "note_id": "CN-2021-CT02",
+      "date": "2021-03-15",
+      "subject": "Cooling Tower 2 — Original Commissioning",
+      "author": "M. Park, Commissioning Engineer",
+      "body": "CT-02 commissioned at 98.2% of design capacity. Minor deviation attributed to slightly reduced fan blade pitch on Unit 4B. Within acceptable commissioning tolerance (>95%). Recommend annual inspection of fan blade pitch as part of PM program. Full design capacity achievable with blade adjustment at next PM window. Design wet-bulb approach temperature: 4.5C (measured 4.7C at commissioning, acceptable).",
+      "design_capacity_kW": 4800,
+      "commissioned_capacity_kW": 4700,
+      "design_wet_bulb_approach_C": 4.5,
+      "commissioned_approach_C": 4.7,
+      "notes": "Unit commissioning accepted. Blade pitch adjustment deferred to Year 1 PM."
+    },
+    {
+      "note_id": "CN-2021-HALLC",
+      "date": "2021-04-20",
+      "subject": "Hall C — AI GPU Cluster Design Parameters",
+      "author": "R. Krishnamurthy, Data Centre Design Lead",
+      "body": "Hall C designed specifically for high-density AI GPU compute. Design power density: 25 kW per rack (vs 8 kW/rack in Halls A/B). Cooling design uses rear-door heat exchangers supplemented by precision cooling units. At full design load (880 racks x 25 kW = 22 MW), thermal flux is 4x Hall A/B. Strict thermal management protocols apply. Supply air target 18C, return air design 38C, delta-T design 20K. Any reduction in cooling reserve margin has proportionally larger impact on Hall C than other halls.",
+      "design_power_density_kW_per_rack": 25,
+      "design_it_load_kW": 22000,
+      "design_supply_temp_C": 18,
+      "design_return_temp_C": 38,
+      "design_delta_T_K": 20,
+      "special_risks": ["High density requires maintained delta-T > 15K at all times", "Rear-door HX requires adequate chilled water flow — any CW flow restriction is critical here", "AI workloads show GPU duty cycle patterns that create thermal spikes not seen in standard compute"]
+    },
+    {
+      "note_id": "CN-2022-PRECOOL",
+      "date": "2022-06-01",
+      "subject": "Pre-Cooling System Retrofit — Hall C",
+      "author": "T. Okafor, Facilities Manager",
+      "body": "Following 2021 summer thermal stress, pre-cooling system retrofitted to Hall C. Supplemental CRAC units (x6, 200kW each = 1.2 MW additional) added on temporary-to-permanent basis. Pre-cooling activation can lower supply air by 2-3C within 45 minutes when activated proactively. Effective only if activated at least 4 hours before peak ambient. Last-minute activation (< 2 hours before peak) reduces effectiveness to 0.5-1C supply air improvement.",
+      "supplemental_cooling_kW": 1200,
+      "precool_activation_lead_time_hours": 4,
+      "precool_effectiveness_if_early_deltaC": 2.5,
+      "precool_effectiveness_if_late_deltaC": 0.75
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "temperature_C": 21.6,
+  "windspeed_kmh": 7.6,
+  "wind_direction_deg": 188,
+  "relative_humidity_pct": 69,
+  "wet_bulb_C": 17.64,
+  "weather_code": 3,
+  "is_day": 0,
+  "observation_time": "2026-06-26T01:00",
+  "latitude": 39.0438,
+  "longitude": -77.4874,
+  "provenance": {
+    "source": "Open-Meteo Current Conditions API",
+    "url": "https://open-meteo.com/",
+    "data_type": "weather_current",
+    "status": "REAL",
+    "badge_colour": "#3b82f6",
+    "data_age_label": "0s ago",
+    "data_age_seconds": 0,
+    "retrieved_utc": "2026-06-26T05:13:23.788849+00:00"
+  },
+  "_cached_at": 1782450803.7888582,
+  "_cached_ts": "2026-06-26T05:13:23.788859+00:00"
+}

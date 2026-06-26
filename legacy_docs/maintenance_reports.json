@@ -1,0 +1,76 @@
+{
+  "document_type": "maintenance_reports",
+  "facility": "Ashburn-VA-Campus-1",
+  "records": [
+    {
+      "report_id": "MR-2024-0614",
+      "date": "2024-06-14",
+      "asset_id": "CT-02",
+      "asset_name": "Cooling Tower 2 — Block B",
+      "maintenance_type": "corrective",
+      "technician": "J. Ramirez (Senior HVAC)",
+      "supervisor_sign_off": "T. Okafor",
+      "description": "Replaced primary circulation pump bearing assembly. Bearing showed significant wear pattern consistent with cavitation, likely due to partial blockage in inlet strainer (cleared during same work order). Pump re-aligned to within 0.002 in tolerance. Performance test shows 94% of design capacity. Recommend monitoring vibration signature monthly for next 6 months.",
+      "post_maintenance_performance": 0.94,
+      "target_performance": 1.00,
+      "deficiency_note": "6% capacity shortfall remains. Within acceptable range but degrades reserve margin under peak ambient conditions.",
+      "follow_up_required": true,
+      "follow_up_date": "2024-07-14",
+      "follow_up_description": "Vibration analysis and full capacity retest",
+      "risk_flag": "AMBER",
+      "risk_note": "Under peak summer ambient (>35C OAT), CT-02 at 94% capacity reduces total cooling reserve by approx 3-4 percentage points."
+    },
+    {
+      "report_id": "MR-2024-0528",
+      "date": "2024-05-28",
+      "asset_id": "CRAC-B-07",
+      "asset_name": "CRAC Unit B-07 — Hall B Row 7",
+      "maintenance_type": "preventive",
+      "technician": "A. Singh",
+      "supervisor_sign_off": "T. Okafor",
+      "description": "Annual preventive maintenance. Replaced air filters (MERV-13). Cleaned coil surfaces. Confirmed refrigerant charge within spec. Calibrated thermostat. All metrics within design parameters.",
+      "post_maintenance_performance": 1.00,
+      "risk_flag": "GREEN",
+      "risk_note": "No deficiencies found. Unit cleared for full service."
+    },
+    {
+      "report_id": "MR-2024-0603",
+      "date": "2024-06-03",
+      "asset_id": "CH-01",
+      "asset_name": "Chiller Plant 1 — Primary Chiller",
+      "maintenance_type": "inspection",
+      "technician": "External — Carrier Services",
+      "supervisor_sign_off": "T. Okafor",
+      "description": "Manufacturer annual inspection. Compressor healthy, oil analysis within limits. Heat exchanger plates clean. Expansion valve calibrated. Condenser water quality checked — slight elevation in dissolved solids, water treatment vendor notified. No performance shortfall identified.",
+      "post_maintenance_performance": 1.00,
+      "risk_flag": "GREEN",
+      "risk_note": "Primary chiller at full capacity. Water treatment to be reviewed by 30 June."
+    },
+    {
+      "report_id": "MR-2024-0589",
+      "date": "2024-06-01",
+      "asset_id": "UPS-C-01",
+      "asset_name": "UPS Bank C — Hall C Primary Feed",
+      "maintenance_type": "corrective",
+      "technician": "L. Ferreira",
+      "supervisor_sign_off": "K. Huang",
+      "description": "Battery string C3 showed elevated internal resistance on quarterly BMS check. String isolated and load redistributed to strings C1, C2, C4. C3 scheduled for replacement. UPS bank operating at 87.5% of rated backup capacity. Sufficient for normal loads; AI cluster burst load at Hall C could approach UPS ceiling.",
+      "post_maintenance_performance": 0.875,
+      "risk_flag": "AMBER",
+      "risk_note": "Hall C UPS at 87.5% capacity. If AI cluster load exceeds 88% of IT capacity for sustained period, UPS margin narrows to <10 minutes backup."
+    },
+    {
+      "report_id": "MR-2024-0620",
+      "date": "2024-06-20",
+      "asset_id": "CT-01",
+      "asset_name": "Cooling Tower 1 — Block A",
+      "maintenance_type": "preventive",
+      "technician": "J. Ramirez",
+      "supervisor_sign_off": "T. Okafor",
+      "description": "6-month preventive. Fill media inspected — minor scaling observed in lower sections, de-scaled with approved solution. Drift eliminators replaced. Fan blades balanced. Water distribution nozzles cleared. Fill temperature exit confirmed within 0.5C of design. Performance at 100%.",
+      "post_maintenance_performance": 1.00,
+      "risk_flag": "GREEN",
+      "risk_note": "CT-01 fully operational."
+    }
+  ]
+}

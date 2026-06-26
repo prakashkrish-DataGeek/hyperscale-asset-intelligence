@@ -1,0 +1,17 @@
+# Hyperscale Asset Intelligence Copilot — Dependencies
+# -------------------------------------------------------
+# Core UI
+streamlit>=1.35.0
+
+# Data & computation
+numpy>=1.26.0
+pandas>=2.2.0
+
+# Visualisation
+plotly>=5.22.0
+
+# HTTP (real API calls to Open-Meteo)
+requests>=2.31.0
+
+# Date/time utilities (optional, stdlib datetime used where possible)
+python-dateutil>=2.9.0

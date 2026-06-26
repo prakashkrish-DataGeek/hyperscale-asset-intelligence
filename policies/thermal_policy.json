@@ -1,0 +1,113 @@
+{
+  "policy_id": "TP-HAIC-2024-001",
+  "policy_name": "Hyperscale Campus Thermal Operations Policy",
+  "version": "3.2",
+  "effective_date": "2024-01-15",
+  "review_date": "2025-01-15",
+  "owner": "Director, Facility Operations",
+  "approver": "VP, Infrastructure Engineering",
+
+  "thresholds": {
+    "supply_air_temperature": {
+      "target_C": 18.0,
+      "warning_C": 22.0,
+      "critical_C": 25.0,
+      "containment_C": 27.0,
+      "unit": "Celsius",
+      "rationale": "ASHRAE A1-class IT equipment rated for inlet air 15-32C. Operating above 25C degrades reliability significantly. 27C triggers containment per OEM guidance."
+    },
+    "return_air_temperature": {
+      "target_C": 35.0,
+      "warning_C": 38.0,
+      "critical_C": 42.0,
+      "unit": "Celsius",
+      "rationale": "Return air above 42C indicates hot-aisle containment failure or cooling unit saturation. Published CRAC/CRAH design limits."
+    },
+    "supply_return_delta": {
+      "minimum_C": 12.0,
+      "target_C": 17.0,
+      "warning_below_C": 10.0,
+      "unit": "Kelvin",
+      "rationale": "Low delta-T indicates cooling air bypass or mixing. Industry benchmark delta-T for efficient cooling is 15-20K."
+    },
+    "outside_air_temperature": {
+      "economiser_eligible_C": 18.0,
+      "economiser_derate_C": 25.0,
+      "economiser_lockout_C": 30.0,
+      "high_stress_C": 35.0,
+      "unit": "Celsius",
+      "rationale": "Economiser eligibility per ASHRAE 90.4-2019. Above 30C, mechanical cooling carries 100% of load, reducing reserve margin."
+    },
+    "wet_bulb_temperature": {
+      "cooling_tower_design_C": 24.0,
+      "cooling_tower_derate_C": 26.0,
+      "cooling_tower_critical_C": 28.0,
+      "unit": "Celsius",
+      "rationale": "Cooling tower capacity decreases with rising wet-bulb. Above 28C WB, tower capacity falls below design by 20-35%."
+    },
+    "pue": {
+      "excellent": 1.20,
+      "good": 1.30,
+      "acceptable": 1.45,
+      "warning": 1.55,
+      "critical": 1.70,
+      "rationale": "Industry-leading hyperscale operators (Google, Meta) achieve annual PUE 1.10-1.20. Warning triggered at 20% above target baseline."
+    },
+    "cooling_reserve_margin": {
+      "target_percent": 40.0,
+      "warning_percent": 30.0,
+      "critical_percent": 20.0,
+      "containment_percent": 12.0,
+      "unit": "percent",
+      "rationale": "N+1 cooling design requires 33% reserve minimum. Below 20%, any single unit failure causes unmanaged thermal excursion."
+    },
+    "it_load_utilisation": {
+      "target_percent": 70.0,
+      "warning_percent": 80.0,
+      "critical_percent": 88.0,
+      "shedding_threshold_percent": 92.0,
+      "unit": "percent",
+      "rationale": "AI GPU clusters generate 4-8x power density vs standard compute. Load above 88% strains thermal envelope in dense halls."
+    },
+    "humidity_relative": {
+      "low_warning_percent": 20.0,
+      "low_critical_percent": 15.0,
+      "high_warning_percent": 70.0,
+      "high_critical_percent": 80.0,
+      "unit": "percent_RH",
+      "rationale": "ASHRAE recommended 20-80% RH for data centre equipment. Below 15% increases ESD risk; above 80% risks condensation."
+    }
+  },
+
+  "stale_data_rules": {
+    "telemetry_max_age_seconds": 300,
+    "weather_max_age_seconds": 1800,
+    "maintenance_max_age_days": 30,
+    "policy_max_age_days": 365,
+    "stale_penalty_per_source": 0.08,
+    "max_stale_penalty": 0.30,
+    "rationale": "Decision confidence is penalised for stale inputs. Policy cannot compensate for missing or aged data."
+  },
+
+  "restart_conditions": {
+    "all_must_be_true": [
+      "supply_air_temperature_below_critical",
+      "cooling_reserve_above_warning",
+      "all_cooling_trains_operational_or_bypassed",
+      "pue_below_warning",
+      "operator_sign_off_obtained",
+      "maintenance_hold_cleared"
+    ],
+    "description": "Restart of contained workloads requires all conditions to be simultaneously satisfied. Partial satisfaction is insufficient."
+  },
+
+  "data_centre_thermal_classes": {
+    "A1": {"inlet_min_C": 15, "inlet_max_C": 32, "humidity_min": 20, "humidity_max": 80},
+    "A2": {"inlet_min_C": 10, "inlet_max_C": 35, "humidity_min": 8, "humidity_max": 80},
+    "A3": {"inlet_min_C": 5, "inlet_max_C": 40, "humidity_min": 8, "humidity_max": 85},
+    "A4": {"inlet_min_C": 5, "inlet_max_C": 45, "humidity_min": 8, "humidity_max": 90}
+  },
+
+  "it_equipment_class": "A1",
+  "rationale_notes": "AI GPU servers are rated A1. Stricter thermal management required versus general-purpose compute."
+}
