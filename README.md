@@ -2,7 +2,7 @@
 
 **Production-grade AI decision-support system for hyperscale data centre thermal resilience, power efficiency, and operational governance.**
 
-> A direct architectural evolution of [Asset-Intelligence](https://github.com/prakashkrish-DataGeek/Asset-Intelligence) — the same thesis (telemetry + legacy knowledge + policy + explainability) applied to AI-era infrastructure operations.
+> A direct architectural evolution of [Asset-Intelligence](https://github.com/prakashkrish-DataGeek/Asset-Intelligence) — the approach telemetry + legacy knowledge + policy + explainability applied to AI-era infrastructure operations.
 
 ---
 
@@ -10,7 +10,7 @@
 
 The copilot monitors a hyperscale campus facing a summer heat-stress event and determines — with full evidence traceability — whether the current operating mode is safe, whether pre-cooling or workload shifting is needed, and whether a human approval gate must be invoked.
 
-**This is not a dashboard. It is a governed AI recommendation engine with an audit trail.**
+**This is a governed AI recommendation engine with an audit trail.**
 
 ---
 
